@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свидание 💖</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd6e5, #fff5f9);
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.screen {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+.heart {
+  font-size: 55px;
+}
+
+button {
+  border: none;
+  border-radius: 15px;
+  padding: 14px 20px;
+  margin: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ed4f7d;
+  color: white;
+}
+
+.no {
+  background: #eee3e8;
+  color: #684f5b;
+  position: relative;
+}
+
+input {
+  width: 90%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 17px;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.place {
+  background: #fff0f4;
+  color: #51303d;
+  margin: 0;
+}
+
+.place.selected {
+  background: #ffd1df;
+  border: 2px solid #ed4f7d;
+}
+
+#result {
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="screen1" class="screen active">
+    <div class="heart">💖</div>
+
+    <h1>Ты пойдёшь со мной на свидание?</h1>
+
+    <button class="yes" onclick="show(2)">
+      Да 💕
+    </button>
+
+    <button class="no" id="no">
+      Нет
+    </button>
+  </div>
+
+
+  <div id="screen2" class="screen">
+    <div class="heart">📅</div>
+
+    <h1>Выбери дату</h1>
+
+    <input type="date" id="date">
+
+    <br><br>
+
+    <button class="yes" onclick="dateNext()">
+      Дальше →
+    </button>
+  </div>
+
+
+  <div id="screen3" class="screen">
+    <div class="heart">📍</div>
+
+    <h1>Куда пойдём?</h1>
+
+    <div class="places">
+
+      <button class="place" onclick="place(this,'Кино 🎬')">
+        Кино 🎬
+      </button>
+
+      <button class="place" onclick="place(this,'Парк 🌳')">
+        Парк 🌳
+      </button>
+
+      <button class="place" onclick="place(this,'Фильм в машине 🚗')">
+        Фильм в машине 🚗
+      </button>
+
+      <button class="place" onclick="place(this,'Кафе ☕')">
+        Кафе ☕
+      </button>
+
+      <button class="place" onclick="place(this,'Ресторан 🍝')">
+        Ресторан 🍝
+      </button>
+
+    </div>
+
+    <br>
+
+    <button class="yes" onclick="finish()">
+      Подтвердить 💖
+    </button>
+  </div>
+
+
+  <div id="screen4" class="screen">
+
+    <div class="heart">💕</div>
+
+    <h1>Свидание назначено!</h1>
+
+    <p id="result"></p>
+
+    <button class="yes" onclick="telegram()">
+      Написать мне в Telegram 💬
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+let chosenDate = "";
+let chosenPlace = "";
+
+function show(number) {
+  document.querySelectorAll(".screen").forEach(function(screen) {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("screen" + number).classList.add("active");
+}
+
+
+function dateNext() {
+
+  let date = document.getElementById("date").value;
+
+  if (date === "") {
+    alert("Выбери дату ❤️");
+    return;
+  }
+
+  chosenDate = date;
+
+  show(3);
+}
+
+
+function place(button, value) {
+
+  document.querySelectorAll(".place").forEach(function(item) {
+    item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  chosenPlace = value;
+}
+
+
+function finish() {
+
+  if (chosenPlace === "") {
+    alert("Выбери место ❤️");
+    return;
+  }
+
+  let date = new Date(chosenDate + "T00:00:00");
+
+  let formattedDate = date.toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  document.getElementById("result").innerHTML =
+    "📅 " + formattedDate + "<br>" +
+    "📍 " + chosenPlace;
+
+  show(4);
+}
+
+
+function telegram() {
+
+  let date = new Date(chosenDate + "T00:00:00");
+
+  let formattedDate = date.toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+  let message =
+    "💖 Я согласна на свидание!%0A%0A" +
+    "📅 Дата: " + formattedDate + "%0A" +
+    "📍 Место: " + chosenPlace;
+
+  let url =
+    "https://t.me/roztet?text=" + message;
+
+  window.location.href = url;
+}
+
+
+let noButton = document.getElementById("no");
+
+noButton.addEventListener("mouseenter", function() {
+
+  let x = Math.random() * 160 - 80;
+  let y = Math.random() * 80 - 40;
+
+  noButton.style.transform =
+    "translate(" + x + "px," + y + "px)";
+});
+
+</script>
+
+</body>
+</html>
