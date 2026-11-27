@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свидание 💖</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#ffd6e5,#fff5f9);
+  color:#3b2630;
+}
+
+.card{
+  width:100%;
+  max-width:430px;
+  padding:30px 24px;
+  background:#fff;
+  border-radius:28px;
+  box-shadow:0 20px 60px rgba(160,60,100,.2);
+  text-align:center;
+}
+
+.screen{display:none}
+.screen.active{display:block}
+
+h1{
+  margin-top:0;
+  font-size:30px;
+}
+
+p{
+  color:#765966;
+  line-height:1.5;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:24px;
+}
+
+button{
+  border:0;
+  border-radius:16px;
+  padding:14px 20px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.yes{
+  background:#ed4f7d;
+  color:white;
+}
+
+.no{
+  background:#eee3e8;
+  color:#684f5b;
+  position:relative;
+  transition:transform .15s;
+}
+
+input[type="date"]{
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  border:1px solid #decbd2;
+  border-radius:14px;
+  font-size:17px;
+}
+
+.places{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.place{
+  background:#fff0f4;
+  color:#51303d;
+  border:2px solid transparent;
+}
+
+.place.selected{
+  border-color:#ed4f7d;
+  background:#ffe0e9;
+}
+
+.heart{
+  font-size:55px;
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  50%{transform:scale(1.15)}
+}
+
+.hint{
+  margin-top:18px;
+  font-size:13px;
+  color:#947681;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="screen active" id="screen1">
+
+    <div class="heart">💖</div>
+
+    <h1>Ты пойдёшь со мной на свидание?</h1>
+
+    <div class="buttons">
+
+      <button class="yes" onclick="showScreen(2)">
+        Да 💕
+      </button>
+
+      <button class="no" id="noButton">
+        Нет
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ВЫБОР ДАТЫ -->
+  <section class="screen" id="screen2">
+
+    <h1>Выбери дату 📅</h1>
+
+    <input type="date" id="date">
+
+    <div class="buttons">
+      <button class="yes" onclick="goToPlace()">
+        Дальше →
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ВЫБОР МЕСТА -->
+  <section class="screen" id="screen3">
+
+    <h1>Куда пойдём? 📍</h1>
+
+    <div class="places">
+
+      <button class="place"
+        onclick="selectPlace(this,'Кино 🎬')">
+        Кино 🎬
+      </button>
+
+      <button class="place"
+        onclick="selectPlace(this,'Парк 🌳')">
+        Парк 🌳
+      </button>
+
+      <button class="place"
+        onclick="selectPlace(this,'Фильм в машине 🚗')">
+        Фильм в машине 🚗
+      </button>
+
+      <button class="place"
+        onclick="selectPlace(this,'Кафе ☕')">
+        Кафе ☕
+      </button>
+
+      <button class="place"
+        onclick="selectPlace(this,'Ресторан 🍝')">
+        Ресторан 🍝
+      </button>
+
+    </div>
+
+    <div class="buttons">
+      <button class="yes" onclick="finish()">
+        Подтвердить 💖
+      </button>
+    </div>
+
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="screen" id="screen4">
+
+    <div class="heart">💕</div>
+
+    <h1>Свидание назначено!</h1>
+
+    <p id="result"></p>
+
+    <button class="yes" onclick="sendTelegram()">
+      Написать мне в Telegram 💬
+    </button>
+
+    <p class="hint">
+      Telegram откроется с готовым сообщением.
+    </p>
+
+  </section>
+
+</div>
+
+<script>
+
+let selectedPlace = "";
+let selectedDate = "";
+
+const telegramUsername = "roztet";
+
+function showScreen(number){
+
+  document
+    .querySelectorAll(".screen")
+    .forEach(screen => {
+      screen.classList.remove("active");
+    });
+
+  document
+    .getElementById("screen" + number)
+    .classList.add("active");
+}
+
+function goToPlace(){
+
+  const dateInput =
+    document.getElementById("date");
+
+  if(!dateInput.value){
+    alert("Сначала выбери дату ❤️");
+    return;
+  }
+
+  selectedDate = dateInput.value;
+
+  showScreen(3);
+}
+
+function selectPlace(button,place){
+
+  document
+    .querySelectorAll("
+
+
+e")
+    .forEach(item => {
+      item.classList.remove("selected");
+    });
+
+  button.classList.add("selected");
+
+  selectedPlace = place;
+}
+
+function finish(){
+
+  if(!selectedPlace){
+    alert("Выбери место ❤️");
+    return;
+  }
+
+  const date =
+    new Date(selectedDate + "T00:00:00");
+
+  const formattedDate =
+    date.toLocaleDateString(
+      "ru-RU",
+      {
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+      }
+    );
+
+  document.getElementById("result").textContent =
+    formattedDate + " — " + selectedPlace;
+
+  showScreen(4);
+}
+
+function sendTelegram(){
+
+  const date =
+    new Date(selectedDate + "T00:00:00");
+
+  const formattedDate =
+    date.toLocaleDateString(
+      "ru-RU",
+      {
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+      }
+    );
+
+  const message =
+    "💖 Я согласна на свидание!\n\n" +
+    "📅 Дата: " + formattedDate + "\n" +
+    "📍 Место: " + selectedPlace;
+
+  const telegramUrl =
+    "https://t.me/" +
+    telegramUsername +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.location.href = telegramUrl;
+}
+
+/* Убегающая кнопка «Нет» */
+
+const noButton =
+  document.getElementById("noButton");
+
+function moveNoButton(){
+
+  const x =
+    Math.random() * 180 - 90;
+
+  const y =
+    Math.random() * 100 - 50;
+
+  noButton.style.transform =
+    "translate(" + x + "px," + y + "px)";
+}
+
+noButton.addEventListener(
+  "mouseenter",
+  moveNoButton
+);
+
+noButton.addEventListener(
+  "touchstart",
+  moveNoButton
+);
+
+noButton.addEventListener(
+  "click",
+  moveNoButton
+);
+
+</script>
+
+</body>
+</html>.plac
